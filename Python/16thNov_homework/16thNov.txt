@@ -1,0 +1,60 @@
+# Find outputs (Home work)
+m = 4
+match m:
+    case 1:
+        print('One')
+    case 2:
+        print('Two')
+    case 3:
+        print('Three')
+print('Bye')  # Bye
+
+
+# Identify Error
+i = 2
+match i:
+    case 1:
+        print('One')
+    case _:  # Error: case _ must be last
+        print('None of the above')
+    case 2:
+        print('Two')
+print('Bye')
+
+
+# Find outputs (Home work)
+m = 2
+match m:
+    case 1:
+        print('One')
+    case _:  # Hello
+        print('Hello')
+    case _:  # Error: Unreachable case
+        print('Bye')
+print('End')
+
+
+# Find outputs (Home work)
+m = 1
+match m:
+    case 1:
+        print('Hyd')  # Hyd
+    case 1:
+        print('Sec')
+    case 1:
+        print('Cyb')
+print('Bye')  # Bye
+
+
+# Find outputs (Home work)
+ch = 'B'
+match ch:
+    case 'A':
+        print('Apple')
+    case 'B':
+        print('Book')  # Book
+    case 'C':
+        print('Cafe')
+    case _:
+        print('None of the above')
+print('Bye')  # Bye

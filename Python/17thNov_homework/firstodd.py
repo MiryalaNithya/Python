@@ -1,0 +1,4 @@
+n=int(input())
+print("First 20 odd numbers")
+for i in range(1,n+1):
+    print(2*i-1)

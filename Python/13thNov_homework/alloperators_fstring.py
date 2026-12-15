@@ -1,0 +1,15 @@
+import math
+a = eval(input("Enter 1st integer number:"))
+b = eval(input("Enter 2nd integer number:"))
+print(F'{a} + {b} = {a+b}')
+print(F'{a} - {b} = {a-b}')
+print(F'{a} * {b} = {a*b}')
+print(F'{a} / {b} = {a/b}')
+print(F'{a} % {b} = {a%b}')
+print(F'max({a} , {b}) = {max(a,b)}')
+print(F'min({a} , {b}) = {min(a,b)}')
+print(F'({a} ^ {b}) = {a**b}')
+print(F'sqrt({a}) = {math.sqrt(a)}')
+print(F'gcd({a} , {b}) = {math.gcd(a,b)}')
+print(F'fact({a}) = {math.factorial(a)}')
+

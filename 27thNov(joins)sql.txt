@@ -1,0 +1,77 @@
+Joins
+
+---row----------
+
+union 
+union all
+except
+intersect
+
+
+
+---columns
+inner join
+left join
+right join
+full outer join
+
+inner join 
+takes only matching records from both the tables
+ 
+ 
+left join
+takes the records from the left table and only matching records from the right table 
+ 
+right join
+takes the records from the right table and only matching records from the left table 
+ 
+  
+full join 
+takes records from the both the tables 
+  
+  
+inne join 
+select * from <table a>
+inner join <table b>
+on a.<column_name>=b.<column_name>
+
+ex-- 
+select a.<column_name1>,a.<column_name2>
+from <table1> a
+inner join <table2> b
+on a.<columnname>=b.<column_name>
+in inner join order of the tables is not important 
+ 
+ 
+ 
+left join
+----------
+select a.<column_name1>,a.<column_name2>,b.<columnname>
+from <table1> a
+left join <table2> b
+on a.<columnname>=b.<column_name>
+
+right join
+------
+select a.<column_name1>,a.<column_name2>,b.<columnname>
+from <table1> a
+right join <table2> b
+on a.<columnname>=b.<column_name>
+
+full outer join
+---------------
+select a.<column_name1>,a.<column_name2>,b.<columnname>
+from <table1> a
+full outer  join <table2> b
+on a.<columnname>=b.<column_name>
+
+
+union 
+------
+gives all the records and do not give duplicates 
+
+union all
+-----------
+fetch all the records along with the duplicates 
+
+for union the number of columns should be same 

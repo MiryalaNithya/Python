@@ -1,0 +1,25 @@
+select top 2* from customers
+order by <column_name> asc
+
+
+select top 2* from customers
+order by <column_name> desc
+
+syntax and usage
+alter table <tablename>
+add constraint <column_name> <constraints
+
+ex-
+alter table Departments
+add constraint employee 
+
+#Altering the existing table
+alter table Students
+add constraint pk_student_id primary key(student_id) --- need to work
+
+alter table students
+add constraint chk_age check(age>18)
+
+alter table Departments
+add constraint fk_dept_no foreign key(dept_no)
+references emp(empid)

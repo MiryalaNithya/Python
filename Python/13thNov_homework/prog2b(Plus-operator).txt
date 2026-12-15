@@ -1,0 +1,28 @@
++ Operator
+--------------------
+
+1) What is the result of 10 + 20?
+   ---> 30
+
+   What is the result of '10' + '20'?
+   ---> '1020'
+
+2) What does non-sequence + non-sequence do?
+   ---> Addition
+
+   What does sequence + sequence do?
+   ---> Concatenation
+
+3) Is non-sequence + sequence valid?
+   ---> No, because the 2nd operand cannot be a sequence when the 1st operand is a non-sequence.
+
+4) What does [10, 20] + [30, 40] do?
+   ---> Concatenates the two lists to form a new list with four elements.
+
+   i.e. [10, 20, 30, 40]
+
+5) Which sequences cannot be concatenated with + operator (Total: 3)?
+   ---> range, set and dictionary
+
+6) Is + operator overloaded?
+   ---> Yes, because the + operator performs both addition and concatenation.

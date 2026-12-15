@@ -1,0 +1,93 @@
+# Find outputs
+while True:
+    print('Hello')  # Hello (Infinite times)
+print('Bye')         # Never executed
+
+
+# Find outputs
+while False:
+    print('Hello')
+print('Bye')         # Bye
+
+
+# Find outputs (Home work)
+for x in {10: 20, 30: 40, 50: 60}.keys():
+    print(x, end='\t')  # 10    30    50
+print()
+
+for x in {10: 20, 30: 40, 50: 60}.values():
+    print(x, end='\t')  # 20    40    60
+print()
+
+for x in {10: 20, 30: 40, 50: 60}.items():
+    print(x, end='\t')  # (10, 20)    (30, 40)    (50, 60)
+print()
+
+for x in {10: 20, 30: 40, 50: 60}:
+    print(x, end='\t')  # 10    30    50
+print()
+
+
+# Find outputs (Home work)
+a = {'AB': 20, 'CD': 40, 'EF': 60}
+
+for x, y in a.items():
+    print(x, y, sep='...')  # AB...20
+                            # CD...40
+                            # EF...60
+print()
+
+for x, y in a:
+    print(x, y, sep='...')  # A...B
+                            # C...D
+                            # E...F
+print()
+
+for x, y in {'AB': 20, 'CDE': 40, 'FGHI': 60}:
+    print(x, y, sep='...')  # A...B
+                            # ValueError: too many values to unpack (expected 2)
+
+for x, *y in {'AB': 20, 'CDE': 40, 'FGHI': 60}:
+    print(x, y, sep='...')  # A...['B']
+                            # C...['D', 'E']
+                            # F...['G', 'H', 'I']
+
+
+# Identify error (Home work)
+for x in 123:  # TypeError: 'int' object is not iterable
+    print(x)
+
+
+# Find outputs (Home work)
+for x in ():
+    print(x)  # No output
+
+for x in []:
+    print(x)  # No output
+
+for x in {}:
+    print(x)  # No output
+
+for x in set():
+    print(x)  # No output
+
+for x in '':
+    print(x)  # No output
+
+for x in range(10, 10):
+    print(x)  # No output
+
+for x in range():  # TypeError: range expected at least 1 argument, got 0
+    print(x)
+
+for x in (25):
+    print(x)  # TypeError: 'int' object is not iterable
+
+
+# Find outputs
+for i in range(3):
+    for i in range(5):
+        pass
+    print(i)  # 4
+              # 4
+              # 4

@@ -1,0 +1,142 @@
+# Find outputs (Home work)
+
+for i in range(1, 8):
+    print(i)                  # 1  2  3  4  5  6  7
+    if i % 3 == 0:
+        pass
+        print('Hyd')          # Hyd (when i = 3, 6)
+    else:
+        print('Sec')          # Sec (when i = 1, 2, 4, 5, 7)
+    print('Hello')            # Hello (7 times)
+print('Outside loop')         # Outside loop
+
+
+# Find outputs (Home work)
+
+for i in range(1, 8):
+    print(i)                  # 1  2  3
+    if i % 3 == 0:
+        exit()                # Terminates program when i = 3
+    else:
+        print('Sec')          # Sec (2 times)
+    print('Hello')            # Hello (2 times)
+print('Outside loop')         # Not executed
+
+
+# Find outputs (Home work)
+
+for i in range(1, 8):
+    print(i)                  # 1  2  3  4  5  6  7
+    if i % 3 == 0:
+        continue              # Skips remaining statements when i = 3, 6
+    else:
+        print('Sec')          # Sec (5 times)
+    print('Hello')            # Hello (5 times)
+else:
+    print('else suite')       # else suite
+print('Outside loop')         # Outside loop
+
+
+# Find outputs (Home work)
+
+for i in range(1, 8):
+    print(i)                  # 1  2  3
+    if i % 3 == 0:
+        break                 # Terminates loop when i = 3
+    else:
+        print('Sec')          # Sec (2 times)
+    print('Hello')            # Hello (2 times)
+else:
+    print('else suite')       # Not executed
+print('Outside loop')         # Outside loop
+
+
+# Find outputs (Home work)
+
+for i in range(1, 8):
+    print(i)                  # 1  2  3  4  5  6  7
+    if i == 8:
+        break                 # Condition is never True
+    else:
+        print('Sec')          # Sec (7 times)
+    print('Hello')            # Hello (7 times)
+else:
+    print('else suite')       # else suite
+print('Outside loop')         # Outside loop
+
+
+# Walrus operator (:=) demo program
+
+print(a := 25)                # 25
+# print(a = 25)               # SyntaxError
+print(a)                      # 25
+print(a := 6 + 7)             # 13
+print(a)                      # 13
+print((a := 6) + 7)            # 13
+print(a)                      # 6
+# print((a = 6) + 7)           # SyntaxError
+
+
+# Find outputs (Home work)
+
+a = 0
+if a == 0:
+    print('Hyd')              # Hyd
+else:
+    print('Sec')
+
+if b := 0:
+    print('Hyd')
+else:
+    print('Sec : ', b)        # Sec :  0
+
+# if c = 0:                   # SyntaxError
+#     print('Hyd')
+# else:
+#     print('Sec')
+
+
+# del operator demo program
+
+a = 25
+print(a)                      # 25
+del a
+# print(a)                    # NameError: name 'a' is not defined
+
+
+# Find outputs (Home work)
+
+a = b = c = 25
+print(a, b, c)                # 25 25 25
+del a
+print(b, c)                   # 25 25
+# print(a)                    # NameError
+del b
+print(c)                      # 25
+# print(b)                    # NameError
+del c
+# print(c)                    # NameError
+
+
+# Find outputs (Home work)
+
+a = [10, 20, 15, 18]
+print(a)                      # [10, 20, 15, 18]
+del a[2]
+print(a)                      # [10, 20, 18]
+del a
+# print(a)                    # NameError
+# print(a[0])                 # NameError
+
+
+# Find outputs (Home work)
+
+a = (10, 20, 15, 18)
+print(a)                      # (10, 20, 15, 18)
+print(a[0])                   # 10
+
+# del a[2]                    # TypeError: Tuple does not support item deletion
+
+del a
+# print(a)                    # NameError
+# print(a[0])                 # NameError

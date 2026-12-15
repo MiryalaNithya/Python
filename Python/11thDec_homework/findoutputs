@@ -1,0 +1,623 @@
+# 1 Find  outputs   (Home  work)
+a = 25, 10.8, 3 + 4j, 'Hyd', True, None, 'Hyd', 25
+print(a)                 # (25, 10.8, (3+4j), 'Hyd', True, None, 'Hyd', 25)
+print(type(a))           # <class 'tuple'>
+a[3] = 'Sec'             # TypeError: tuple does not support item assignment
+a[3:6] = 60, 70, 80      # Not executed
+
+
+
+# 2 What   are  the  outputs  if  input  is  (10 , 20 , 30 , 40) ?   (Home  work)
+a = input('Enter Tuple : ')  # Enter Tuple : (10, 20, 30, 40)
+print(a)                     # (10, 20, 30, 40)
+print(type(a))               # <class 'str'>
+b = eval(a)
+print(b)                     # (10, 20, 30, 40)
+print(type(b))               # <class 'tuple'>
+print(len(b))                # 4
+
+
+# 3 Find  outputs  (Home  work)
+a = (10, [20, 30, 40], 50, 60)
+a[1][0] = 70
+print(a)                 # (10, [70, 30, 40], 50, 60)
+a[1] = [80, 90]           # TypeError: tuple does not support item assignment
+print(a)                  # Not executed
+
+
+
+# 4 Find  outputs  (Home  work)
+a = [10, (20, 30, 40), 50, 60]
+a[1][0] = 70               # TypeError: tuple does not support item assignment
+print(a)                    # Not executed
+a[1] = [80, 90]
+print(a)
+
+
+# 5 Find  outputs   (Home  work)
+a = 25
+b = 10.8
+c = 'Hyd'
+d = True
+x = a, b, c, d
+print(x)                   # (25, 10.8, 'Hyd', True)
+print(type(x))             # <class 'tuple'>
+
+
+# 6 Find  outputs   (Home  work)
+x = 25, 10.8, 'Hyd', True
+a, b, c, d = x
+print(a)                   # 25
+print(b)                   # 10.8
+print(c)                   # Hyd
+print(d)                   # True
+p, q, r = x                # ValueError: too many values to unpack (expected 3)
+a, b, c, d, e = x          # Not executed
+
+
+# 7 Find  outputs   (Home  work)
+x = 25, 10.8, 'Hyd', True
+a, *b, c = x
+print(a)                   # 25
+print(b)                   # [10.8, 'Hyd']
+print(c)                   # True
+
+
+# 8 Find  outputs   (Home  work)
+tpl = 25, 10.8, 'Hyd', True
+a, b, *c, d, e = tpl
+print(a)                   # 25
+print(b)                   # 10.8
+print(c)                   # []
+print(d)                   # Hyd
+print(e)                   # True
+
+# 9 Find  outputs   (Home  work)
+x = 25, 10.8, 'Hyd', True, 3 + 4j
+a, b, _, d, _ = x
+print(a)                   # 25
+print(b)                   # 10.8
+print(_)                   # (3+4j)
+print(d)                   # True
+print(_)                   # (3+4j)
+
+
+# 10 tuple()  function  demo  program   (Home  work)
+a = range(100, 150, 10)
+b = tuple(a)
+print(b)                   # (100, 110, 120, 130, 140)
+print(type(b))             # <class 'tuple'>
+c = [10, 20, 15, 18]
+d = tuple(c)
+print(d)                   # (10, 20, 15, 18)
+e = tuple('Vamsi')
+print(e)                   # ('V', 'a', 'm', 's', 'i')
+print(tuple(25))           # TypeError: 'int' object is not iterable
+print(tuple())             # Not executed
+
+
+'''
+tuple()  function
+--------------------
+1) What  does  tuple(sequence)  do  ?  ---> Converts  sequence  to  tuple
+
+2) What  does  tuple(No-args)  do  ?  ---> Returns  an  empty  tuple
+
+3) Is  tuple(non-sequence)  valid ?  ---> No  becoz  tuple()  function  expects  sequence  but  non-sequence  is  passed
+
+4) How  many  arguments  can  tuple()  function  have ?  ---> 1 (or)  none  but  not  more  than  one
+'''
+
+#  11 index()  and  count()  methods  demo  program   (Home  work)
+a = (10 , 20 , 15 , 12 , 14 , 15 , 18 , 19 , 15 , 12 , 25)
+#     0    1      2     3    4     5     6    7     8    9    10
+for i in range(len(a)):
+    if a[i] == 15:
+        print(i)           # 2
+                            # 5
+                            # 8
+
+print(a.count(15))   
+
+#  12 How  to  modify  an  element  of  tuple ?    (Home  work)
+a  =  10 ,  20 ,  30 ,   40 ,  50
+#     0      1       2       3      4
+# a[2] = 35 Error
+print(a)
+print(id(a))
+b = list(a)
+b[2] = 35
+a = tuple(b)
+print(a)                   # (10, 20, 35, 40, 50)
+print(id(a))               # Identity number (varies)
+
+
+# 13 How  to  delete  an  element  of  tuple ?   (Home  work)
+a  = 10 , 20 , 30 , 40 , 50
+#    0     1      2     3      4
+a = (10, 20, 30, 40, 50)
+#a.remove(30)               # AttributeError: tuple has no remove method
+# del a[2]                   # TypeError: tuple does not support item deletion
+# a.pop(2)                   # AttributeError: tuple has no pop method
+print(a)                   
+print(id(a))              
+
+# Correct method
+a = (10, 20, 30, 40, 50)
+b = list(a)
+b.remove(30)
+a = tuple(b)
+print(a)                   # (10, 20, 40, 50)
+print(id(a))               # Identity number (varies)
+
+
+# 14 Tuple  Comprehension
+g = (x * x for x in range(5))
+print(type(g))             # <class 'generator'>
+print(g)                   # <generator object <genexpr> at ...>
+print(*g)                  # 0 1 4 9 16
+
+t = tuple(x * x for x in range(5))
+print(t)                   # (0, 1, 4, 9, 16)
+print(type(t))             # <class 'tuple'>
+
+
+
+# 15 Nested   tuple  (Home  work)
+a = ((10, 20), (30, 40, 50), (60, 70, 80, 90))
+print(a)                   # ((10, 20), (30, 40, 50), (60, 70, 80, 90))
+print(type(a))             # <class 'tuple'>
+print(len(a))              # 3
+print(a[0])                # (10, 20)
+print(a[1])                # (30, 40, 50)
+print(a[2])                # (60, 70, 80, 90)
+print(a[0][1])             # 20
+print(a[1][2])             # 50
+print(a[2][3])             # 90
+
+
+# 16 Find  outputs  (Home  work)
+a = ((10, 20, 30),)
+print(a[0])                # (10, 20, 30)
+print(*a)                  # (10, 20, 30)
+print(a[0][0])             # 10
+print(a[0][1])             # 20
+print(a[0][2])             # 30
+b = ((),)
+print(b[0])                # ()
+print(*b)                  # ()
+
+# 17 Find  outputs (Home  work)
+a = ((10, 20, 30))
+print(a)                   # (10, 20, 30)
+print(*a)                  # 10 20 30
+b = (())
+print(b)                   # ()
+print(*b)                  # Blank line
+
+
+# 18 What  are  the  outputs  if  input  is  {10 , 20 , 15 , 18 , 20 , 12 , 18}
+a = input('Enter Set : ')  # {10, 20, 15, 18, 20, 12, 18}
+print(a)                   # {10, 20, 15, 18, 20, 12, 18}
+print(type(a))             # <class 'str'>
+b = eval(a)
+print(b)                   # {10, 20, 15, 18, 12}
+print(type(b))             # <class 'set'>
+
+
+
+# 19 Find  outputs  (Home  work)
+# print({[10 , 20 , 30]}) 
+# print({{10 , 20 , 30}}) 
+# print({{}}) 
+# print({(10 , 20 , 30)}) 
+# print({(10 , 20 , [30 , 40] , 50 , 60)})
+
+
+
+# 20 How  to  print  set  in  differnet ways  (Home  work)
+a = {25 , True , 'Hyd' , 10.8}
+print('set  with  print  function')
+print(a)  # {25, True, 'Hyd', 10.8}
+print('Iterate  elements  of  set  with  for  loop')
+
+for x in a:
+    print(x)                            # 25
+                                         # True
+                                         # Hyd
+                                         # 10.8
+
+# 21 Find  outputs  (Home  work)
+a = 'Hyd'
+b = True
+c = 25
+d = 1
+e = 'Hyd'
+s = {a, b, c, d, e}
+print(s)                 # {'Hyd', True, 25} (order may vary)
+print(len(s))            # 3
+print(type(s))           # <class 'set'>
+
+
+# 22 Find  outputs  (Home  work)
+s = {'Hyd',  25,  True,  10.8 }
+print(s)
+a , b , c , d = s
+print(a) #order may vary
+print(b)  #order may vary
+print(c)  #order may vary
+print(d)  #order may vary
+
+# 23 Find  outputs  (Home  work)
+s = {'Hyd', 25, True, 10.8}
+print(s)                 # {'Hyd', 25, True, 10.8} (order may vary)
+a, *b = s
+print(a)                 # First element of set iteration
+print(b)                 # Remaining 3 elements as a list
+print(type(b))           # <class 'list'>
+
+
+# 24 Find  outputs  (Home  work)
+s = {'Hyd', 25, True, 10.8}
+print(s)                 # {'Hyd', 25, True, 10.8} (order may vary)
+a, *b, c = s
+print(a)                 # First element of set iteration
+print(b)                 # Middle 2 elements as a list
+print(c)                 # Last element of set iteration
+
+
+# 25 Find  outputs  (Home  work)
+s = {20, 10, 20, 10}
+print(s)                 # {10, 20}
+x, y = s
+print(x)                 # 10 (order may vary)
+print(y)                 # 20 (order may vary)
+
+
+
+# 26 set()  function  demo  program  (Home  work)
+a = range(100 , 151 , 10)
+b = set(a)
+print(b)  # {100, 110, 120, 130, 140, 150}
+c = [10 , 20 , 15 , 18 , 10 , 50 , 20 , 12 , 18]
+d = set(c)
+print(d)  # {10, 20, 15, 18, 50, 12}
+e = set('Rama  rAo')
+print(e)             # {'R', 'a', 'm', ' ', 'r', 'A', 'o'}
+print(set(25))
+print(set())
+
+
+'''
+set()  function
+-----------------
+1) What  does  set(sequence)  do ?  ---> Converts  sequence  to  set
+
+2) What  does  set(No-args)  do ?  ---> Returns  an  empty  set
+
+3) How  many  arguments  can  set()  function  have ?  ---> Zero  (or) One  but  not  more  than  one
+
+4) Is  set(non-sequence)  valid ?  ---> No  becoz  set()  function  expects  sequence  but  non-sequnce  is  passed
+'''
+
+
+#  27  add()  method  demo  program  (Home  work)
+a = set()
+a.add(True)
+a.add(25)
+a.add(10.8)
+a.add(1)
+a.add('Hyd')
+a.add(25)
+a.add(None)
+a.add('Hyd')
+a.add(1.0)
+print(a)                 # {True, 25, 10.8, 'Hyd', None} (order may vary)
+
+a.add(10, 20, 30)        # TypeError: add() takes exactly one argument
+a.add([10, 20, 30])      # Not executed
+
+'''
+add()   method
+-----------------
+1) What  does  add(x)  do ?  --->  Inserts   'x'  any  where  in  the  set  becoz  set  is  unordered
+
+2) How  many  arguments  can  add()  method  have ?  --->  Single
+
+3) Is  set . add(mutable-object)  valid ? --->  No  becoz  set  can  not  have  mutable  element
+
+4) In  other  words,  argument  of  add()  method  should  be  immutable  object  only
+
+5) What  does  set . add(sequence)  do  ?  --->  Inserts  sequence  any  where  in  the  set  but  not  elements  of  sequence
+												                          (Like  append()  method  of  list  class)
+'''
+
+# 28 Find  outputs  (Home  work)
+a = {25, 10.8, 'Hyd', True}
+tpl = (10, 20, 30)
+print(a)                 # {25, 10.8, 'Hyd', True} (order may vary)
+print(id(a))             # Identity number
+
+a.add(tpl)
+a.add('Sec')
+print(a)                 # {25, 10.8, 'Hyd', True, (10, 20, 30), 'Sec'}
+print(id(a))             # Same identity number as above
+print(len(a))            # 6
+
+a.add([100, 200, 300])   # TypeError: unhashable type: 'list'
+a.add(set())             # Not executed
+a.add({})                # Not executed
+
+
+# 29 Find  outputs (Home  work)
+s = set()
+tpl = (10 , 20 , 15 , 18)
+s . add(tpl)
+print(s)
+print(len(s))
+
+
+
+# 30 update()  method  demo program  (Home  work)
+tpl = (10 , 20 , 15, 18 , 10 , 20)
+s = set()
+s . update(tpl)
+print(len(s))            # 4
+print(s)                 # {10, 20, 15, 18}
+s.update(25)             # TypeError: 'int' object is not iterable
+
+
+'''
+update()  method
+--------------------
+1) What  does  update(sequence)  do ?  --->  Inserts  elements  of  sequence  anywhere  in  the  set  but  not  sequence
+											                         (Like  extend()  method  of  list  class)
+
+2) Is  update(non-sequnece)  valid ?   ---> No  becoz  update()  method  expects  sequence  only
+
+3) How  many  arguments  can  update()  method  have ?  ---> One  (or)  more
+'''
+
+
+# 31 Find  outputs  (Home  work)
+a = [10, 20, 30]
+b = {30, 40, 50}
+c = (50, 60, 70)
+s = set()
+s.update(a, b, c)
+print(s)                 # {10, 20, 30, 40, 50, 60, 70}
+print(len(s))            # 7
+s.add(a, b, c)           # TypeError: add() takes exactly one argument
+
+# 32 Find  outputs  (Home  work)
+a = set()
+a.update('Rama Rao')
+print(a)                 # {'R', 'a', 'm', ' ', 'o'} (order may vary)
+print(len(a))            # 5
+a.update(3 + 4j, 10.8, True)  # TypeError: complex object is not iterable
+
+
+# 33 copy()  method  demo  program  (Home  work)
+a = {10, 20, 15, 18}
+print(a)                 # {10, 20, 15, 18}
+b = a.copy()
+print(b)                 # {10, 20, 15, 18}
+print(a is b)            # False
+print(a == b)            # True
+c = a
+print(a is c)            # True
+
+
+'''
+What  does  copy()  method  do ?  ---> Returns  a  new  set  with  same  element
+'''
+
+
+# 34 pop()  method  demo  program  (Home  work)
+a = {25, 10.8, 'Hyd', True}
+print(a)                 # {25, 10.8, 'Hyd', True} (order may vary)
+print(a.pop())           # Removes and prints an arbitrary element
+print(a.pop())           # Removes and prints another element
+print(a.pop())           # Removes and prints another element
+print(a.pop())           # Removes and prints the last element
+print(a.pop())           # KeyError: pop from an empty set
+print(a)                 # Not executed
+
+b = {10, 20, 30, 40}
+print(b.pop(2))          # TypeError: pop() takes no arguments
+
+
+'''
+pop()  method
+----------------
+1) What  does  pop(No-args)  method  do ?  --->  Removes  first  element  of  the  set  and  returns  the  deleted  element
+
+2) What  does  emptyset . pop()  do ?  ---> Raises  error
+
+3) Is  set . pop(index)  valid ?  --->  No  becoz  set  is  not  indexed
+
+4) How  many  arguments  can  pop()  method  have  ?  --->  Zero
+'''
+
+
+# 35 remove()  method  demo  program  (Home  work)
+a = {25, 10.8, 'Hyd', True}
+print(a)                 # {25, 10.8, 'Hyd', True} (order may vary)
+a.remove('Hyd')
+print(a)                 # {25, 10.8, True}
+a.remove('Sec')          # Error
+
+
+'''
+remove()   method
+----------------------
+1) What  does  remove(x)  do ?  --->  Removes  'x'  from  the   set
+
+2) What  does  remove(Invalid-element)  do ?  ---> Raises  error
+
+3) What  is  the  argument  of  remove()  method ?  --->  Element  to  be  removed
+'''
+
+
+# 36 discard()  method  demo  program (Home  work)
+a = {25, 10.8, 'Hyd', True}
+print(a)                 # {25, 10.8, 'Hyd', True} (order may vary)
+a.discard('Hyd')
+print(a)                 # {25, 10.8, True}
+a.discard('Sec')
+print(a)                 # {25, 10.8, True}
+a.remove('Sec')          # KeyError: 'Sec'
+
+
+'''
+discard()  method
+---------------------
+1) What  does  discard(x)  do ?  ---> Removes  'x'  from  the  set
+
+2) What  does  discard(Invalid-element)  do ?  ---> Nothing
+
+3) In  other  words,  discard(invalid-element)  does  not  raise  error  nor  performs  deletion
+'''
+
+
+# 37 clear()  method  demo  program (Home  work)
+a = {10, 20, 15, 18}
+print(a)                 # {10, 20, 15, 18}
+a.clear()
+print(a)                 # set()
+print(len(a))            # 0
+
+'''
+What  does  clear()  method  do ?  --->  Removes  all  the  elements  of  set  and  set  becomes  empty
+'''
+
+
+# 38 union()  method  demo  program
+a = {10, 20, 30, 40}
+b = {30, 40, 50, 60}
+c = a.union(b)
+print(c)                 # {10, 20, 30, 40, 50, 60}
+print(type(c))           # <class 'set'>
+d = a | b
+print(d)                 # {10, 20, 30, 40, 50, 60}
+print(type(d))           # <class 'set'>
+print(c is d)            # False
+print(c == d)            # True
+print(a + b)             # Error
+
+'''
+union()  method
+------------------
+1) What  does  a . union(b)  do ?  ---> Concatenates  sets  'a'  and  'b'  to  form  a  new  set   and  returns  the  new  set
+
+2) a . union(b)
+    Is  set  'a'   modified ?  --->  No  becoz  results  are  stored  in  a  new  set
+
+3) Is  set . union(list)  valid  ?  ---> Yes  becoz  argument  of  union()  method  can  be  any  sequence  but  not  necessarily  set
+
+4) What  is  another  way  to  concatenate  two  sets ?  ---> a | b
+
+5) Is  set + set  valid ?  --->  No  becoz  sets  can  not  be  concatenated  with  +  operator
+
+6) Is  set | list  valid ?  --->  No  becoz  operands  of  |  operator  should  be  either  sets  (or)  dictionaries
+
+7) Is  list . union(set)  valid ?  ---> No  becoz  list  class  does  not  have  union()  method  
+'''
+
+# 39 Find  outputs  (Home work)
+a = {10 , 20 , 30 , 40}
+b = [30 , 40 , 50 , 60]
+print(a . union(b)) # {10, 20, 30, 40, 50, 60}
+print(a | b) #Error
+print(b . union(a)) # Not executed
+print(a + b) # Not executed
+
+
+# 40 intersection()   method  demo  program (Home  work)
+a = {10, 20, 30, 40}
+b = {30, 40, 50, 60}
+c = a.intersection(b)
+print(c)                 # {30, 40}
+print(type(c))           # <class 'set'>
+d = a & b
+print(d)                 # {30, 40}
+print(type(d))           # <class 'set'>
+print(c is d)            # False
+print(c == d)            # True
+
+'''
+intersection()  method
+---------------------------
+1) What  does  a . intersection(b)  do ?  --->  Returns  a  set  with  common  elements  of  sets   'a'  and  'b'
+
+2) Is  set . intersection(list)  valid  ?  ---> 											
+										Yes  becoz  argument  of  intersection()  method  can  be  any  sequence  but  not  necessarily  set
+
+3) What  is  another  way  to  obtain  common  elements ?  ---> a & b
+
+4) Is  set & list  valid ?  ---> No  becoz  operands  of  &  operator  should  be  sets  only
+
+5) Is  list . intersection(set)  valid ?  --->  No  becoz  list  class  does  not  have  intersection()  method  
+'''
+
+
+
+# 41 difference()   method  demo  program  (Home  work)
+a = {10, 20, 30, 40}
+b = {30, 40, 50, 60}
+c = a.difference(b)
+print(c)                 # {10, 20}
+print(type(c))           # <class 'set'>
+d = a - b
+print(d)                 # {10, 20}
+print(type(d))           # <class 'set'>
+print(c is d)            # False
+print(c == d)            # True
+
+
+'''
+difference()  method
+------------------------
+1) What  does  a . difference(b)  do ? --->  Returns  a  set  with  those  elements  of  set  'a'  which  are  not  in  'b'
+
+2) Is  set . difference(list)  valid  ?  ---> 											
+										Yes  becoz  argument  of  difference()  method  can  be  any  sequence  but  not  necessarily  set
+
+3) What  is  the  alternative  to  a . difference(b) ?  ---> a - b
+
+4) Is  set - list  valid ?  ---> No  becoz  operands  of  -  operator  should  be  sets  only
+'''
+
+
+# 42 symmetric_difference()   method  demo  program  (Home  work)
+a = {10, 20, 30, 40}
+b = {30, 40, 50, 60}
+c = a.symmetric_difference(b)
+print(c)                 # {10, 20, 50, 60}
+print(type(c))           # <class 'set'>
+d = a ^ b
+print(d)                 # {10, 20, 50, 60}
+print(type(d))           # <class 'set'>
+print(c is d)            # False
+print(c == d)            # True
+
+
+'''
+symmetric_difference()  method
+---------------------------------------
+1) What  does  a . symmetric_difference(b)  do ? ---> Returns  a  set  with  all  the  elements  of  sets   'a'  and  'b'  
+						                                                             without  common  elements
+																					 i.e.  Union  -  Intersection
+
+2) Is  set . symmetric_difference(list)  valid  ?  ---> Yes  becoz  argument  can  be  any  sequence  but  not  necessarily  set
+
+3) What  is  the  alternative  to  a . symmetric_difference(b) ?  ---> a ^ b
+
+4) Is  set ^ list  valid ?  ---> No  becoz  operands  of  ^  operator  should  be  sets  only
+'''
+
+
+# 43 Find  outputs  (Home  work)
+a = {x * x for x in range(10)}
+print(a)                 # {0, 1, 4, 9, 16, 25, 36, 49, 64, 81}
+print(type(a))           # <class 'set'>
